@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils';
 import { Users, Package, Wrench, FileText, ClipboardList, Settings, LayoutDashboard, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { useAuth } from '@/hooks/useAuth';
+import { usePerfil } from '@/hooks/usePerfil';
 
 const rotas = [
   { href: '/', icon: LayoutDashboard, titulo: 'Dashboard' },
@@ -23,7 +23,7 @@ interface SidebarProps {
 
 export function Sidebar({ isOpen, setIsOpen }: SidebarProps) {
   const pathname = usePathname();
-  const { perfil } = useAuth();
+  const { perfil } = usePerfil();
 
   return (
     <>

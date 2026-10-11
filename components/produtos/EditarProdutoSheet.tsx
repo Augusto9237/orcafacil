@@ -5,7 +5,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { atualizarProduto } from '@/actions/produtos';
-import { useAuth } from '@/hooks/useAuth';
+import { authClient } from '@/lib/auth-client';
 import { useDataRefresh } from '@/lib/data-refresh';
 import {
   Sheet,
@@ -46,7 +46,8 @@ interface EditarProdutoSheetProps {
 }
 
 export function EditarProdutoSheet({ produto, open, onOpenChange }: EditarProdutoSheetProps) {
-  const { usuario } = useAuth();
+  const { data: session } = authClient.useSession();
+  const usuario = session?.user ?? null;
   const { refresh } = useDataRefresh();
   const [isSubmitting, setIsSubmitting] = useState(false);
 

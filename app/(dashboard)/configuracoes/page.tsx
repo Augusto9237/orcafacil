@@ -1,6 +1,6 @@
 'use client';
 import { useState, useEffect } from 'react';
-import { useAuth } from '@/hooks/useAuth';
+import { usePerfil } from '@/hooks/usePerfil';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
@@ -11,7 +11,7 @@ import { Building2, FileText, Phone, MapPin, Eye, Palette, Upload, Check, Sparkl
 import { toast } from 'sonner';
 
 export default function ConfiguracoesPage() {
-  const { perfil, atualizarPerfil, carregando: carregandoAuth } = useAuth();
+  const { perfil, atualizarPerfil, carregando: carregandoAuth } = usePerfil();
   
   const [empresa, setEmpresa] = useState('');
   const [cnpjCpf, setCnpjCpf] = useState('');

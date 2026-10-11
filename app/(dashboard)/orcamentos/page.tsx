@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { useOrcamentos } from '@/hooks/useOrcamentos';
-import { useAuth } from '@/hooks/useAuth';
+import { usePerfil } from '@/hooks/usePerfil';
 import { useDataRefresh } from '@/lib/data-refresh';
 import { formatCurrency } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
@@ -35,7 +35,7 @@ import { VisualizarOrcamentoDialog } from '@/components/orcamentos/VisualizarOrc
 
 export default function OrcamentosPage() {
   const { orcamentos, carregando } = useOrcamentos();
-  const { perfil } = useAuth();
+  const { perfil } = usePerfil();
   const { refresh } = useDataRefresh();
   const [busca, setBusca] = useState('');
   const [filtroStatus, setFiltroStatus] = useState<string>('todos');

@@ -1,5 +1,5 @@
 'use client';
-import { useAuth } from '@/hooks/useAuth';
+import { authClient } from '@/lib/auth-client';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 import { Loader2 } from 'lucide-react';
@@ -8,17 +8,18 @@ import { Sidebar } from '@/components/layout/Sidebar';
 import { useAppStore } from '@/store/useAppStore';
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
-  const { usuario, carregando } = useAuth();
+  const { data: session, isPending } = authClient.useSession();
+  const usuario = session?.user ?? null;
   const router = useRouter();
   const { sidebarOpen, setSidebarOpen, toggleSidebar } = useAppStore();
 
   useEffect(() => {
-    if (!carregando && !usuario) {
+    if (!isPending && !usuario) {
       router.push('/login');
     }
-  }, [usuario, carregando, router]);
+  }, [usuario, isPending, router]);
 
-  if (carregando || !usuario) {
+  if (isPending || !usuario) {
     return (
       <div className="flex h-screen items-center justify-center">
         <Loader2 className="h-8 w-8 animate-spin text-primary" />

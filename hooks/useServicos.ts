@@ -1,12 +1,13 @@
 'use client';
 import { useState, useEffect } from 'react';
 import { listarServicos } from '@/actions/servicos';
-import { useAuth } from '@/hooks/useAuth';
+import { authClient } from '@/lib/auth-client';
 import { useDataRefresh } from '@/lib/data-refresh';
 import type { Servico } from '@/types';
 
 export function useServicos() {
-  const { usuario } = useAuth();
+  const { data: session } = authClient.useSession();
+  const usuario = session?.user ?? null;
   const { version } = useDataRefresh();
   const [servicos, setServicos] = useState<Servico[]>([]);
   const [carregando, setCarregando] = useState(true);

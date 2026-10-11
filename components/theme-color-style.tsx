@@ -1,5 +1,5 @@
 'use client';
-import { useAuth } from '@/hooks/useAuth';
+import { usePerfil } from '@/hooks/usePerfil';
 
 export const TEMAS_DISPONIVEIS = [
   { id: 'zinc', nome: 'Zinc', cor: '#18181b', primary: 'oklch(0.205 0 0)', primaryDark: 'oklch(0.985 0 0)', textClass: 'text-zinc-950 dark:text-zinc-50' },
@@ -19,7 +19,7 @@ export const TEMAS_DISPONIVEIS = [
 ];
 
 export function ThemeColorStyle() {
-  const { perfil } = useAuth();
+  const { perfil } = usePerfil();
   
   if (!perfil?.corTema) {
     return null;

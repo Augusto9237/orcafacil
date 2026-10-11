@@ -1,8 +1,10 @@
 'use client';
-import { useAuth } from '@/hooks/useAuth';
+import { authClient } from '@/lib/auth-client';
 import { Button } from '@/components/ui/button';
 import { Menu, UserCircle, LogOut, Sun, Moon } from 'lucide-react';
 import { useTheme } from 'next-themes';
+import { useRouter } from 'next/navigation';
+import { toast } from 'sonner';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -14,8 +16,19 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 export function Header({ toggleSidebar }: { toggleSidebar: () => void }) {
-  const { usuario, logout } = useAuth();
+  const { data: session } = authClient.useSession();
+  const usuario = session?.user ?? null;
+  const router = useRouter();
   const { theme, setTheme } = useTheme();
+
+  const logout = async () => {
+    try {
+      await authClient.signOut();
+      router.push('/login');
+    } catch {
+      toast.error('Erro ao sair da conta');
+    }
+  };
 
   return (
     <header className="fixed z-10 top-0 left-0 right-0 flex h-16 w-full items-center justify-between border-b bg-background/50 px-4 md:px-6 backdrop-blur-sm">

@@ -19,7 +19,7 @@ import {
 } from '@/components/ui/select';
 import { User, CalendarClock, MapPin, Share2 } from 'lucide-react';
 import type { Orcamento } from '@/types';
-import { useAuth } from '@/hooks/useAuth';
+import { usePerfil } from '@/hooks/usePerfil';
 import { DownloadOrcamentoButton } from '@/components/PDFDownloadButtons';
 import { CompartilharOrcamentoDialog } from '@/components/orcamentos/CompartilharOrcamentoDialog';
 
@@ -38,7 +38,7 @@ export function VisualizarOrcamentoDialog({
   onUpdateStatus,
   atualizandoStatus,
 }: VisualizarOrcamentoDialogProps) {
-  const { perfil } = useAuth();
+  const { perfil } = usePerfil();
   const [compartilharDialogOpen, setCompartilharDialogOpen] = useState(false);
 
   const formatDate = (criadoEm: any) => {

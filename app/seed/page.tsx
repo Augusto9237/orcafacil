@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { useAuth } from '@/hooks/useAuth';
+import { authClient } from '@/lib/auth-client';
 import { popularDadosIniciais } from '@/actions/seed';
 import { useDataRefresh } from '@/lib/data-refresh';
 import { Button } from '@/components/ui/button';
@@ -9,7 +9,8 @@ import { Loader2 } from 'lucide-react';
 import { toast } from 'sonner';
 
 export default function SeedPage() {
-  const { usuario } = useAuth();
+  const { data: session } = authClient.useSession();
+  const usuario = session?.user ?? null;
   const { refresh } = useDataRefresh();
   const [isSeeding, setIsSeeding] = useState(false);
 

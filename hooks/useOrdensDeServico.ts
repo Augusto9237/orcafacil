@@ -1,12 +1,13 @@
 'use client';
 import { useState, useEffect } from 'react';
 import { listarOrdensDeServico } from '@/actions/ordens-servico';
-import { useAuth } from '@/hooks/useAuth';
+import { authClient } from '@/lib/auth-client';
 import { useDataRefresh } from '@/lib/data-refresh';
 import type { OrdemServico } from '@/types';
 
 export function useOrdensDeServico() {
-  const { usuario } = useAuth();
+  const { data: session } = authClient.useSession();
+  const usuario = session?.user ?? null;
   const { version } = useDataRefresh();
   const [ordensDeServico, setOrdensDeServico] = useState<OrdemServico[]>([]);
   const [carregando, setCarregando] = useState(true);

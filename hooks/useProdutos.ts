@@ -1,12 +1,13 @@
 'use client';
 import { useState, useEffect } from 'react';
 import { listarProdutos } from '@/actions/produtos';
-import { useAuth } from '@/hooks/useAuth';
+import { authClient } from '@/lib/auth-client';
 import { useDataRefresh } from '@/lib/data-refresh';
 import type { Produto } from '@/types';
 
 export function useProdutos() {
-  const { usuario } = useAuth();
+  const { data: session } = authClient.useSession();
+  const usuario = session?.user ?? null;
   const { version } = useDataRefresh();
   const [produtos, setProdutos] = useState<Produto[]>([]);
   const [carregando, setCarregando] = useState(true);

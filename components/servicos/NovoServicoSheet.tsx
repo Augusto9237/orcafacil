@@ -5,7 +5,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { criarServico } from '@/actions/servicos';
-import { useAuth } from '@/hooks/useAuth';
+import { authClient } from '@/lib/auth-client';
 import { useDataRefresh } from '@/lib/data-refresh';
 import {
   Sheet,
@@ -38,7 +38,8 @@ const formSchema = z.object({
 });
 
 export function NovoServicoSheet({ children }: { children: React.ReactNode }) {
-  const { usuario } = useAuth();
+  const { data: session } = authClient.useSession();
+  const usuario = session?.user ?? null;
   const { refresh } = useDataRefresh();
   const [open, setOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);

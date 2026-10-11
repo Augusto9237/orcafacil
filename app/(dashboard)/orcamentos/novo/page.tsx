@@ -2,7 +2,7 @@
 
 import { useState, useMemo, useEffect, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { useAuth } from '@/hooks/useAuth';
+import { authClient } from '@/lib/auth-client';
 import { useClientes } from '@/hooks/useClientes';
 import { useServicos } from '@/hooks/useServicos';
 import { BuscarProdutoDialog } from '@/components/orcamentos/BuscarProdutoDialog';
@@ -56,7 +56,8 @@ function NovoOrcamentoPageContent() {
   const searchParams = useSearchParams();
   const editId = searchParams.get('edit');
 
-  const { usuario } = useAuth();
+  const { data: session } = authClient.useSession();
+  const usuario = session?.user ?? null;
   const { refresh } = useDataRefresh();
   const { clientes, carregando: loadingClientes } = useClientes();
   const { orcamentos } = useOrcamentos();
@@ -93,9 +94,10 @@ function NovoOrcamentoPageContent() {
 
   useEffect(() => {
     if (!editId) return;
+    const orcamentoId = editId;
     async function loadOrcamento() {
       try {
-        const data = await buscarOrcamento(editId);
+        const data = await buscarOrcamento(orcamentoId);
         if (data) {
           setClienteId(data.clienteId || '');
           setValidadDias(data.validadeDias || 15);

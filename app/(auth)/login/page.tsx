@@ -1,22 +1,36 @@
 'use client';
-import { useAuth } from '@/hooks/useAuth';
+import { authClient } from '@/lib/auth-client';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Loader2 } from 'lucide-react';
 import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import { toast } from 'sonner';
 
 export default function LoginPage() {
-  const { loginGoogle, usuario, carregando } = useAuth();
+  const { data: session, isPending } = authClient.useSession();
+  const usuario = session?.user ?? null;
   const router = useRouter();
 
   useEffect(() => {
-    if (usuario && !carregando) {
+    if (usuario && !isPending) {
       router.push('/');
     }
-  }, [usuario, carregando, router]);
+  }, [usuario, isPending, router]);
 
-  if (carregando) {
+  const loginGoogle = async () => {
+    try {
+      await authClient.signIn.social({
+        provider: 'google',
+        callbackURL: '/',
+      });
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : 'Erro desconhecido';
+      toast.error('Erro ao fazer login: ' + message);
+    }
+  };
+
+  if (isPending) {
     return (
       <div className="flex h-screen items-center justify-center">
         <Loader2 className="h-8 w-8 animate-spin text-primary" />
