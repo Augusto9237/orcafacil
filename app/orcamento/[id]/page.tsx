@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useState, use } from 'react';
+import { useEffect, useState } from 'react';
+import { useParams } from 'next/navigation';
 import { buscarOrcamentoPublico } from '@/actions/orcamentos';
 import type { Orcamento, Usuario } from '@/types';
 import { formatCurrency } from '@/lib/utils';
@@ -26,13 +27,9 @@ import {
 import { DownloadOrcamentoButton } from '@/components/PDFDownloadButtons';
 import { getWhatsAppShareUrl } from '@/lib/whatsapp';
 
-interface OrcamentoPublicoPageProps {
-  params: Promise<{ id: string }>;
-}
-
-export default function OrcamentoPublicoPage({ params }: OrcamentoPublicoPageProps) {
-  const resolvedParams = use(params);
-  const id = resolvedParams.id;
+export default function OrcamentoPublicoPage() {
+  const routerParams = useParams();
+  const id = typeof routerParams?.id === 'string' ? routerParams.id : Array.isArray(routerParams?.id) ? routerParams.id[0] : '';
 
   const [orcamento, setOrcamento] = useState<Orcamento | null>(null);
   const [empresa, setEmpresa] = useState<Usuario | null>(null);
