@@ -1,4 +1,4 @@
-const CACHE_NAME = 'orcamentos-pwa-v1';
+const CACHE_NAME = 'orcamentos-pwa-v2';
 
 const STATIC_ASSETS = [
   '/',
@@ -45,6 +45,10 @@ self.addEventListener('fetch', (event) => {
 
   // Ignore non-GET requests or browser extension/Firebase SDK internal streams
   if (request.method !== 'GET') return;
+
+  // Em localhost o service worker não intercepta nada
+  if (['localhost', '127.0.0.1'].includes(self.location.hostname)) return;
+
   const url = new URL(request.url);
 
   // Skip dev hot reload or chrome extension URLs
@@ -98,20 +102,5 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Stale-while-revalidate for other requests
-  event.respondWith(
-    caches.match(request).then((cached) => {
-      const fetchPromise = fetch(request)
-        .then((networkResponse) => {
-          if (networkResponse.status === 200) {
-            const copy = networkResponse.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
-          }
-          return networkResponse;
-        })
-        .catch(() => cached);
-
-      return cached || fetchPromise;
-    })
-  );
+  // Demais requisições (APIs, dados das páginas) vão direto para a rede
 });
