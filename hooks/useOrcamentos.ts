@@ -7,14 +7,14 @@ import type { Orcamento } from '@/types';
 
 export function useOrcamentos() {
   const { data: session } = authClient.useSession();
-  const usuario = session?.user ?? null;
+  const usuarioId = session?.user?.id;
   const { version } = useDataRefresh();
   const [orcamentos, setOrcamentos] = useState<Orcamento[]>([]);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!usuario) {
+    if (!usuarioId) {
       setCarregando(false);
       setOrcamentos([]);
       return;
@@ -23,7 +23,7 @@ export function useOrcamentos() {
     let ativo = true;
     setCarregando(true);
 
-    listarOrcamentos(usuario.id)
+    listarOrcamentos(usuarioId)
       .then((dados) => {
         if (!ativo) return;
         setOrcamentos(dados);
@@ -40,7 +40,7 @@ export function useOrcamentos() {
     return () => {
       ativo = false;
     };
-  }, [usuario, version]);
+  }, [usuarioId, version]);
 
   return { orcamentos, carregando, erro };
 }

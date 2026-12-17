@@ -1,77 +1,12 @@
-'use client';
-import { authClient } from '@/lib/auth-client';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Loader2 } from 'lucide-react';
-import { useEffect } from 'react';
-import { useRouter } from 'next/navigation';
-import { toast } from 'sonner';
+import { redirect } from 'next/navigation';
+import { getSession } from '@/lib/session';
+import { LoginForm } from './login-form';
 
-export default function LoginPage() {
-  const { data: session, isPending } = authClient.useSession();
-  const usuario = session?.user ?? null;
-  const router = useRouter();
-
-  useEffect(() => {
-    if (usuario && !isPending) {
-      router.push('/');
-    }
-  }, [usuario, isPending, router]);
-
-  const loginGoogle = async () => {
-    try {
-      await authClient.signIn.social({
-        provider: 'google',
-        callbackURL: '/',
-      });
-    } catch (error: unknown) {
-      const message = error instanceof Error ? error.message : 'Erro desconhecido';
-      toast.error('Erro ao fazer login: ' + message);
-    }
-  };
-
-  if (isPending) {
-    return (
-      <div className="flex h-screen items-center justify-center">
-        <Loader2 className="h-8 w-8 animate-spin text-primary" />
-      </div>
-    );
+export default async function LoginPage() {
+  const session = await getSession();
+  if (session) {
+    redirect('/');
   }
 
-  return (
-    <Card className="w-full max-w-md shadow-lg border-0 ring-1 ring-zinc-200 dark:ring-zinc-800">
-      <CardHeader className="text-center space-y-2">
-        <div className="mx-auto bg-primary text-primary-foreground h-12 w-12 rounded-xl flex items-center justify-center mb-2">
-          <span className="font-bold text-2xl">O</span>
-        </div>
-        <CardTitle className="text-2xl font-bold tracking-tight">OrcaFácil</CardTitle>
-        <CardDescription>
-          Gerencie seus orçamentos e ordens de serviço.
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-4">
-        <div className="relative">
-          <div className="absolute inset-0 flex items-center">
-            <span className="w-full border-t" />
-          </div>
-          <div className="relative flex justify-center text-xs uppercase">
-            <span className="bg-card px-2 text-muted-foreground">
-              Acesse sua conta
-            </span>
-          </div>
-        </div>
-        <Button 
-          variant="outline" 
-          type="button" 
-          onClick={loginGoogle}
-          className="w-full"
-        >
-          <svg className="mr-2 h-4 w-4" aria-hidden="true" focusable="false" data-prefix="fab" data-icon="google" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 488 512">
-            <path fill="currentColor" d="M488 261.8C488 403.3 391.1 504 248 504 110.8 504 0 393.2 0 256S110.8 8 248 8c66.8 0 123 24.5 166.3 64.9l-67.5 64.9C258.5 52.6 94.3 116.6 94.3 256c0 86.5 69.1 156.6 153.7 156.6 98.2 0 135-70.4 140.8-106.9H248v-85.3h236.1c2.3 12.7 3.9 24.9 3.9 41.4z"></path>
-          </svg>
-          Entrar com Google
-        </Button>
-      </CardContent>
-    </Card>
-  );
+  return <LoginForm />;
 }

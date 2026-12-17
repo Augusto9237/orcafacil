@@ -7,14 +7,14 @@ import type { Cliente } from '@/types';
 
 export function useClientes() {
   const { data: session } = authClient.useSession();
-  const usuario = session?.user ?? null;
+  const usuarioId = session?.user?.id;
   const { version } = useDataRefresh();
   const [clientes, setClientes] = useState<Cliente[]>([]);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!usuario) {
+    if (!usuarioId) {
       setCarregando(false);
       setClientes([]);
       return;
@@ -23,7 +23,7 @@ export function useClientes() {
     let ativo = true;
     setCarregando(true);
 
-    listarClientes(usuario.id)
+    listarClientes(usuarioId)
       .then((dados) => {
         if (!ativo) return;
         setClientes(dados);
@@ -40,7 +40,7 @@ export function useClientes() {
     return () => {
       ativo = false;
     };
-  }, [usuario, version]);
+  }, [usuarioId, version]);
 
   return { clientes, carregando, erro };
 }

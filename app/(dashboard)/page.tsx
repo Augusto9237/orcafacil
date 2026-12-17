@@ -213,7 +213,7 @@ export default function DashboardPage() {
     if (diffDias <= 60) {
       const numSlices = Math.min(6, Math.ceil(diffDias / 6));
       const sliceSize = Math.ceil(diffDias / numSlices);
-      const buckets = [];
+      const buckets: { name: string; total: number; aprovado: number }[] = [];
 
       for (let i = 0; i < numSlices; i++) {
         const sliceStart = addDays(filtroData.from, i * sliceSize);
@@ -368,7 +368,7 @@ export default function DashboardPage() {
             </div>
           </CardHeader>
           <CardContent>
-            <div className="text-xl sm:text-2xl font-bold text-zinc-950 dark:text-zinc-50 font-mono">
+            <div className="text-xl sm:text-2xl font-bold text-zinc-950 dark:text-zinc-50">
               {formatCurrency(totalOrcamentosAprovados)}
             </div>
             <p className="text-[11px] text-muted-foreground mt-1 flex items-center gap-1">
@@ -382,7 +382,7 @@ export default function DashboardPage() {
         <Card className="shadow-xs hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-xs sm:text-sm font-medium text-zinc-600 dark:text-zinc-400">
-              Orçamentos no Período
+              Orçamentos no Po
             </CardTitle>
             <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 dark:bg-blue-950/50 dark:text-blue-400 flex items-center justify-center">
               <FileText className="h-4 w-4" />

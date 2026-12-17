@@ -1,6 +1,6 @@
 import '@/app/globals.css';
-import { Inter } from 'next/font/google';
 import type { Metadata, Viewport } from 'next';
+import { oxygen } from '@/lib/fonts';
 import { DataRefreshProvider } from '@/lib/data-refresh';
 import { ThemeProvider } from '@/components/theme-provider';
 import { ThemeColorStyle } from '@/components/theme-color-style';
@@ -8,8 +8,6 @@ import { Toaster } from '@/components/ui/sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { PwaRegister } from '@/components/pwa/pwa-register';
 import { cn } from "@/lib/utils";
-
-const inter = Inter({subsets:['latin'],variable:'--font-sans'});
 
 export const metadata: Metadata = {
   title: 'Sistema de Orçamentos e Serviços',
@@ -48,8 +46,8 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" suppressHydrationWarning className={cn("font-sans", inter.variable)}>
-      <body className="min-h-screen bg-background font-sans antialiased text-foreground">
+    <html lang="pt-BR" suppressHydrationWarning className={cn("font-sans", oxygen.variable, oxygen.className)}>
+      <body className={cn("min-h-screen bg-background font-sans antialiased text-foreground", oxygen.className)}>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <DataRefreshProvider>
             <ThemeColorStyle />

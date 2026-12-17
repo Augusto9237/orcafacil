@@ -7,14 +7,14 @@ import type { OrdemServico } from '@/types';
 
 export function useOrdensDeServico() {
   const { data: session } = authClient.useSession();
-  const usuario = session?.user ?? null;
+  const usuarioId = session?.user?.id;
   const { version } = useDataRefresh();
   const [ordensDeServico, setOrdensDeServico] = useState<OrdemServico[]>([]);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!usuario) {
+    if (!usuarioId) {
       setCarregando(false);
       setOrdensDeServico([]);
       return;
@@ -23,7 +23,7 @@ export function useOrdensDeServico() {
     let ativo = true;
     setCarregando(true);
 
-    listarOrdensDeServico(usuario.id)
+    listarOrdensDeServico(usuarioId)
       .then((dados) => {
         if (!ativo) return;
         setOrdensDeServico(dados);
@@ -40,7 +40,7 @@ export function useOrdensDeServico() {
     return () => {
       ativo = false;
     };
-  }, [usuario, version]);
+  }, [usuarioId, version]);
 
   return { ordensDeServico, carregando, erro };
 }

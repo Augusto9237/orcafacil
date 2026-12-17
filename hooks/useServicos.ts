@@ -7,14 +7,14 @@ import type { Servico } from '@/types';
 
 export function useServicos() {
   const { data: session } = authClient.useSession();
-  const usuario = session?.user ?? null;
+  const usuarioId = session?.user?.id;
   const { version } = useDataRefresh();
   const [servicos, setServicos] = useState<Servico[]>([]);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!usuario) {
+    if (!usuarioId) {
       setCarregando(false);
       setServicos([]);
       return;
@@ -23,7 +23,7 @@ export function useServicos() {
     let ativo = true;
     setCarregando(true);
 
-    listarServicos(usuario.id)
+    listarServicos(usuarioId)
       .then((dados) => {
         if (!ativo) return;
         setServicos(dados);
@@ -40,7 +40,7 @@ export function useServicos() {
     return () => {
       ativo = false;
     };
-  }, [usuario, version]);
+  }, [usuarioId, version]);
 
   return { servicos, carregando, erro };
 }
